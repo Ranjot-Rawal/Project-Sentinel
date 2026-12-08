@@ -17,19 +17,30 @@ load_dotenv()
 
 st.set_page_config(
     page_title="PROJECT SENTINEL — Risk & Recovery Control Plane",
+    page_icon="🛡️",
     layout="wide",
 )
 
 st.markdown(
     """
     <style>
-      /* Obsidian & Amber Command-Center Theme */
+      /* Top Navbar / Header */
+      [data-testid="stHeader"] {
+        background: rgba(5, 7, 11, 0.88) !important;
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(255, 130, 30, 0.14);
+      }
+      [data-testid="stHeader"] * {
+        color: #E2E8F0 !important;
+      }
+
+      /* Obsidian & Amber Command-Center Canvas */
       .stApp {
         background:
           radial-gradient(circle at 50% 0%, rgba(255, 115, 16, 0.16), transparent 45%),
           radial-gradient(circle at 85% 35%, rgba(255, 159, 28, 0.07), transparent 40%),
-          #05070B;
-        color: #F8FAFC;
+          #05070B !important;
+        color: #F8FAFC !important;
       }
 
       .main .block-container {
@@ -38,18 +49,33 @@ st.markdown(
         max-width: 1280px;
       }
 
-      h1, h2, h3, h4 {
+      h1, h2, h3, h4, p, span, label, .stMarkdown, .stCaption, [data-testid="stCaptionContainer"] {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      }
+      h1, h2, h3, h4 {
         font-weight: 700 !important;
         letter-spacing: -0.015em !important;
         color: #F8FAFC !important;
+      }
+      label, .stCaption, [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {
+        color: #CBD5E1 !important;
+      }
+
+      /* Inline Code Chips */
+      code {
+        background: rgba(255, 138, 28, 0.14) !important;
+        color: #FDBA74 !important;
+        border: 1px solid rgba(255, 138, 28, 0.28) !important;
+        border-radius: 5px !important;
+        padding: 0.1rem 0.35rem !important;
+        font-size: 0.82em !important;
       }
 
       /* Glowing Amber Command Header */
       .sentinel-banner {
         background:
           radial-gradient(circle at 65% 20%, rgba(255, 138, 28, 0.22), transparent 55%),
-          linear-gradient(180deg, rgba(20, 24, 33, 0.95) 0%, rgba(9, 12, 18, 0.96) 100%);
+          linear-gradient(180deg, rgba(20, 24, 33, 0.96) 0%, rgba(9, 12, 18, 0.98) 100%);
         border: 1px solid rgba(255, 130, 30, 0.45);
         border-radius: 14px;
         padding: 1.35rem 1.75rem;
@@ -61,21 +87,21 @@ st.markdown(
       .sentinel-banner-title {
         font-size: 1.75rem;
         font-weight: 800;
-        color: #FFFFFF;
+        color: #FFFFFF !important;
         margin: 0;
         display: flex;
         align-items: center;
         gap: 0.6rem;
       }
       .sentinel-banner-sub {
-        color: #CBD5E1;
+        color: #CBD5E1 !important;
         font-size: 0.9rem;
         margin: 0.35rem 0 0 0;
       }
 
       /* Bordered Cards with Warm Amber Edge Glow */
       [data-testid="stVerticalBlockBorderWrapper"] {
-        background: linear-gradient(180deg, rgba(17, 21, 30, 0.92) 0%, rgba(8, 11, 16, 0.95) 100%) !important;
+        background: linear-gradient(180deg, rgba(17, 21, 30, 0.94) 0%, rgba(8, 11, 16, 0.96) 100%) !important;
         border: 1px solid rgba(255, 125, 25, 0.28) !important;
         border-radius: 12px !important;
         padding: 1rem 1.2rem !important;
@@ -85,7 +111,7 @@ st.markdown(
 
       /* Inner Highlight Row for Risk / Recovery Items */
       .sentinel-row-card {
-        background: linear-gradient(90deg, rgba(255, 94, 20, 0.11) 0%, rgba(18, 22, 31, 0.85) 55%, rgba(12, 15, 22, 0.9) 100%);
+        background: linear-gradient(90deg, rgba(255, 94, 20, 0.11) 0%, rgba(18, 22, 31, 0.88) 55%, rgba(12, 15, 22, 0.92) 100%);
         border: 1px solid rgba(255, 128, 32, 0.35);
         border-left: 4px solid #FF7A18;
         border-radius: 10px;
@@ -95,22 +121,31 @@ st.markdown(
 
       /* Metric Tiles */
       [data-testid="stMetric"] {
-        background: rgba(11, 15, 23, 0.88);
+        background: rgba(11, 15, 23, 0.9);
         border: 1px solid rgba(255, 130, 30, 0.24);
         border-radius: 10px;
         padding: 0.8rem 1rem;
       }
-      [data-testid="stMetricLabel"] {
+      [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {
         font-size: 0.76rem !important;
         font-weight: 700 !important;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: #94A3B8 !important;
       }
-      [data-testid="stMetricValue"] {
+      [data-testid="stMetricValue"], [data-testid="stMetricValue"] * {
         font-size: 1.55rem !important;
         font-weight: 800 !important;
         color: #FFB020 !important;
+      }
+
+      /* Tabs */
+      button[data-baseweb="tab"] {
+        color: #94A3B8 !important;
+        font-weight: 600 !important;
+      }
+      button[data-baseweb="tab"][aria-selected="true"] {
+        color: #FF9E44 !important;
       }
 
       /* Status Badges */
@@ -127,27 +162,27 @@ st.markdown(
       }
       .pill-high, .pill-rejected {
         background: linear-gradient(90deg, rgba(239, 68, 68, 0.28), rgba(249, 115, 22, 0.22));
-        color: #FCA5A5;
+        color: #FCA5A5 !important;
         border: 1px solid rgba(255, 92, 53, 0.65);
         box-shadow: 0 0 12px rgba(255, 80, 40, 0.22);
       }
       .pill-medium {
         background: rgba(245, 158, 11, 0.18);
-        color: #FCD34D;
+        color: #FCD34D !important;
         border: 1px solid rgba(245, 158, 11, 0.55);
       }
       .pill-low, .pill-approved {
         background: rgba(34, 197, 94, 0.16);
-        color: #86EFAC;
+        color: #86EFAC !important;
         border: 1px solid rgba(34, 197, 94, 0.5);
       }
       .pill-pending {
         background: rgba(255, 138, 28, 0.14);
-        color: #FDBA74;
+        color: #FDBA74 !important;
         border: 1px solid rgba(255, 138, 28, 0.4);
       }
 
-      /* Primary Action Button in Amber-Orange */
+      /* Primary & Secondary Buttons */
       div.stButton > button[kind="primary"] {
         background: linear-gradient(135deg, #FF7A18 0%, #EA580C 100%) !important;
         color: #FFFFFF !important;
@@ -162,25 +197,44 @@ st.markdown(
       }
 
       div.stButton > button[kind="secondary"] {
-        background: rgba(20, 25, 36, 0.9) !important;
+        background: rgba(20, 25, 36, 0.92) !important;
         color: #F8FAFC !important;
         border: 1px solid rgba(255, 138, 28, 0.4) !important;
         border-radius: 8px !important;
         font-weight: 600 !important;
       }
 
-      /* Inputs */
-      .stTextArea textarea, .stTextInput input {
+      /* Text Inputs & Text Areas */
+      .stTextArea textarea,
+      .stTextArea textarea:focus,
+      .stTextInput input,
+      .stTextInput input:focus,
+      [data-baseweb="input"] input,
+      [data-baseweb="textarea"] textarea {
         background-color: #090D14 !important;
-        border: 1px solid rgba(255, 130, 30, 0.25) !important;
+        border: 1px solid rgba(255, 130, 30, 0.3) !important;
         border-radius: 8px !important;
         color: #F8FAFC !important;
+        caret-color: #FF8A1C !important;
+      }
+
+      /* File Dropzone */
+      [data-testid="stFileUploaderDropzone"] {
+        background-color: #090D14 !important;
+        border: 1px dashed rgba(255, 130, 30, 0.35) !important;
+        color: #E2E8F0 !important;
+      }
+      [data-testid="stFileUploaderDropzone"] * {
+        color: #E2E8F0 !important;
       }
 
       /* Sidebar */
       [data-testid="stSidebar"] {
         background: linear-gradient(180deg, #070A10 0%, #0D1119 100%) !important;
         border-right: 1px solid rgba(255, 130, 30, 0.22);
+      }
+      [data-testid="stSidebar"] * {
+        color: #E2E8F0;
       }
     </style>
     """,
@@ -264,7 +318,7 @@ def main() -> None:
     st.markdown(
         """
         <div class="sentinel-banner">
-            <h1 class="sentinel-banner-title">PROJECT SENTINEL</h1>
+            <h1 class="sentinel-banner-title">🛡️ PROJECT SENTINEL</h1>
             <p class="sentinel-banner-sub">Risk &amp; Recovery Control Plane • Deterministic Guardrails • IBM watsonx.ai &amp; Cloudant</p>
         </div>
         """,
