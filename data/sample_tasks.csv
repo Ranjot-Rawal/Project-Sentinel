@@ -1,0 +1,6 @@
+﻿task_id,title,status,assignee,due_date,depends_on,priority,notes
+T-101,Provision IBM Cloud Lite Services,Completed,Alex,2026-12-04,,High,Completed on schedule
+T-102,Define Task Schema & Guardrails,In Progress,Priya,2026-12-06,T-101,High,Slightly behind due to review
+T-103,Build Cloudant Persistence Layer,Blocked,Sam,2026-12-07,T-102,High,Waiting on T-102 schema lock
+T-104,Implement Granite Recovery Planner,Not Started,Alex,2026-12-09,T-102,Medium,Depends on T-102
+T-105,End-to-End Dashboard & Demo Prep,Not Started,Priya,2026-12-10,T-103;T-104,High,Critical path before final review
