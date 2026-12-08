@@ -16,67 +16,171 @@ from sentinel.database import CloudantStore
 load_dotenv()
 
 st.set_page_config(
-    page_title="PROJECT SENTINEL",
-    page_icon="🛡️",
+    page_title="PROJECT SENTINEL — Risk & Recovery Control Plane",
     layout="wide",
 )
 
 st.markdown(
     """
     <style>
-      /* Page spacing & width */
-      .block-container {
+      /* Obsidian & Amber Command-Center Theme */
+      .stApp {
+        background:
+          radial-gradient(circle at 50% 0%, rgba(255, 115, 16, 0.16), transparent 45%),
+          radial-gradient(circle at 85% 35%, rgba(255, 159, 28, 0.07), transparent 40%),
+          #05070B;
+        color: #F8FAFC;
+      }
+
+      .main .block-container {
         padding-top: 1.5rem;
-        padding-bottom: 2.5rem;
-        max-width: 1200px;
+        padding-bottom: 3rem;
+        max-width: 1280px;
       }
 
-      /* Bordered containers (st.container(border=True)) */
+      h1, h2, h3, h4 {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.015em !important;
+        color: #F8FAFC !important;
+      }
+
+      /* Glowing Amber Command Header */
+      .sentinel-banner {
+        background:
+          radial-gradient(circle at 65% 20%, rgba(255, 138, 28, 0.22), transparent 55%),
+          linear-gradient(180deg, rgba(20, 24, 33, 0.95) 0%, rgba(9, 12, 18, 0.96) 100%);
+        border: 1px solid rgba(255, 130, 30, 0.45);
+        border-radius: 14px;
+        padding: 1.35rem 1.75rem;
+        margin-bottom: 1.25rem;
+        box-shadow:
+          0 0 28px rgba(255, 110, 20, 0.16),
+          inset 0 1px 0 rgba(255, 200, 140, 0.14);
+      }
+      .sentinel-banner-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .sentinel-banner-sub {
+        color: #CBD5E1;
+        font-size: 0.9rem;
+        margin: 0.35rem 0 0 0;
+      }
+
+      /* Bordered Cards with Warm Amber Edge Glow */
       [data-testid="stVerticalBlockBorderWrapper"] {
-        border-radius: 12px;
-        padding: 0.65rem 0.9rem;
-        margin-bottom: 0.5rem;
+        background: linear-gradient(180deg, rgba(17, 21, 30, 0.92) 0%, rgba(8, 11, 16, 0.95) 100%) !important;
+        border: 1px solid rgba(255, 125, 25, 0.28) !important;
+        border-radius: 12px !important;
+        padding: 1rem 1.2rem !important;
+        margin-bottom: 0.95rem !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(255, 115, 20, 0.06);
       }
 
-      /* Metric cards */
+      /* Inner Highlight Row for Risk / Recovery Items */
+      .sentinel-row-card {
+        background: linear-gradient(90deg, rgba(255, 94, 20, 0.11) 0%, rgba(18, 22, 31, 0.85) 55%, rgba(12, 15, 22, 0.9) 100%);
+        border: 1px solid rgba(255, 128, 32, 0.35);
+        border-left: 4px solid #FF7A18;
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+        margin-bottom: 0.65rem;
+      }
+
+      /* Metric Tiles */
+      [data-testid="stMetric"] {
+        background: rgba(11, 15, 23, 0.88);
+        border: 1px solid rgba(255, 130, 30, 0.24);
+        border-radius: 10px;
+        padding: 0.8rem 1rem;
+      }
       [data-testid="stMetricLabel"] {
-        font-size: 0.85rem;
-        font-weight: 600;
-        opacity: 0.85;
+        font-size: 0.76rem !important;
+        font-weight: 700 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #94A3B8 !important;
       }
       [data-testid="stMetricValue"] {
-        font-size: 1.65rem;
-        font-weight: 700;
+        font-size: 1.55rem !important;
+        font-weight: 800 !important;
+        color: #FFB020 !important;
       }
 
-      /* Custom status pills/badges */
+      /* Status Badges */
       .sentinel-pill {
-        display: inline-block;
-        padding: 0.22rem 0.7rem;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.03em;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.28rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
       }
       .pill-high, .pill-rejected {
-        background: rgba(220, 38, 38, 0.14);
-        color: #dc2626;
-        border: 1px solid rgba(220, 38, 38, 0.35);
+        background: linear-gradient(90deg, rgba(239, 68, 68, 0.28), rgba(249, 115, 22, 0.22));
+        color: #FCA5A5;
+        border: 1px solid rgba(255, 92, 53, 0.65);
+        box-shadow: 0 0 12px rgba(255, 80, 40, 0.22);
       }
       .pill-medium {
-        background: rgba(217, 119, 6, 0.15);
-        color: #d97706;
-        border: 1px solid rgba(217, 119, 6, 0.35);
+        background: rgba(245, 158, 11, 0.18);
+        color: #FCD34D;
+        border: 1px solid rgba(245, 158, 11, 0.55);
       }
       .pill-low, .pill-approved {
-        background: rgba(22, 163, 74, 0.14);
-        color: #16a34a;
-        border: 1px solid rgba(22, 163, 74, 0.35);
+        background: rgba(34, 197, 94, 0.16);
+        color: #86EFAC;
+        border: 1px solid rgba(34, 197, 94, 0.5);
       }
       .pill-pending {
-        background: rgba(100, 116, 139, 0.15);
-        color: #475569;
-        border: 1px solid rgba(100, 116, 139, 0.35);
+        background: rgba(255, 138, 28, 0.14);
+        color: #FDBA74;
+        border: 1px solid rgba(255, 138, 28, 0.4);
+      }
+
+      /* Primary Action Button in Amber-Orange */
+      div.stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #FF7A18 0%, #EA580C 100%) !important;
+        color: #FFFFFF !important;
+        border: 1px solid rgba(255, 190, 120, 0.45) !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+        box-shadow: 0 4px 16px rgba(234, 88, 12, 0.35) !important;
+      }
+      div.stButton > button[kind="primary"]:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      div.stButton > button[kind="secondary"] {
+        background: rgba(20, 25, 36, 0.9) !important;
+        color: #F8FAFC !important;
+        border: 1px solid rgba(255, 138, 28, 0.4) !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+      }
+
+      /* Inputs */
+      .stTextArea textarea, .stTextInput input {
+        background-color: #090D14 !important;
+        border: 1px solid rgba(255, 130, 30, 0.25) !important;
+        border-radius: 8px !important;
+        color: #F8FAFC !important;
+      }
+
+      /* Sidebar */
+      [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #070A10 0%, #0D1119 100%) !important;
+        border-right: 1px solid rgba(255, 130, 30, 0.22);
       }
     </style>
     """,
@@ -117,8 +221,16 @@ DEFAULT_TASKS: List[Dict[str, Any]] = [
 def render_badge(label: str, tone: str = "pending") -> None:
     allowed = {"high", "medium", "low", "pending", "approved", "rejected"}
     style_class = f"pill-{tone.lower()}" if tone.lower() in allowed else "pill-pending"
+    icon = {
+        "high": "⚠️",
+        "rejected": "✖",
+        "medium": "◆",
+        "low": "●",
+        "approved": "✔",
+        "pending": "◷",
+    }.get(tone.lower(), "◷")
     st.markdown(
-        f'<span class="sentinel-pill {style_class}">{label}</span>',
+        f'<span class="sentinel-pill {style_class}"><span>{icon}</span> {label}</span>',
         unsafe_allow_html=True,
     )
 
@@ -149,11 +261,18 @@ def parse_tasks_from_inputs(uploaded_file: Any, raw_json_text: str) -> List[Dict
 
 
 def main() -> None:
-    st.title("🛡️ PROJECT SENTINEL — Risk & Recovery Control Plane")
-    st.caption("Deterministic-first risk scoring • IBM watsonx.ai recovery proposals • Human-in-the-loop approvals • Cloudant audit log")
+    st.markdown(
+        """
+        <div class="sentinel-banner">
+            <h1 class="sentinel-banner-title">PROJECT SENTINEL</h1>
+            <p class="sentinel-banner-sub">Risk &amp; Recovery Control Plane • Deterministic Guardrails • IBM watsonx.ai &amp; Cloudant</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     with st.sidebar:
-        st.header("Project & Guardrails")
+        st.markdown("### Control Parameters")
         with st.container(border=True):
             project_name = st.text_input("Project Name", value="PROJECT-SENTINEL")
             st.caption(f"Max Upload: `{os.getenv('MAX_UPLOAD_BYTES', '2097152')}` bytes")
@@ -161,13 +280,17 @@ def main() -> None:
             st.caption(f"Model: `{os.getenv('WATSONX_MODEL_ID', 'ibm/granite-4-h-small')}`")
 
     with st.container(border=True):
-        st.subheader("1. Task Input (JSON Upload or Editor)")
-        uploaded_file = st.file_uploader("Upload tasks JSON file", type=["json"])
-        raw_json_text = st.text_area(
-            "Or edit / paste task JSON array",
-            value=json.dumps(DEFAULT_TASKS, indent=2),
-            height=200,
-        )
+        st.markdown("### 1. Task Payload Input")
+        tab1, tab2 = st.tabs(["JSON Editor", "Upload JSON"])
+        with tab1:
+            raw_json_text = st.text_area(
+                "Edit or paste task JSON array",
+                value=json.dumps(DEFAULT_TASKS, indent=2),
+                height=190,
+            )
+        with tab2:
+            uploaded_file = st.file_uploader("Upload tasks JSON file", type=["json"])
+
         run_clicked = st.button("Run Risk & Recovery Analysis", type="primary")
 
     if run_clicked:
@@ -197,8 +320,12 @@ def main() -> None:
     overall_level = str(assessment.get("overall_risk_level", "LOW")).upper()
 
     with st.container(border=True):
-        st.subheader("2. Deterministic Risk Assessment")
-        render_badge(f"{overall_level} RISK", overall_level.lower())
+        h_left, h_right = st.columns([8, 2])
+        with h_left:
+            st.markdown("### 2. Deterministic Risk Assessment")
+        with h_right:
+            render_badge(f"{overall_level} RISK", overall_level.lower())
+
         st.write("")
         c1, c2, c3, c4 = st.columns(4)
         c1.metric("Overall Risk", overall_level)
@@ -206,37 +333,49 @@ def main() -> None:
         c3.metric("Avg Flagged Score", assessment["average_flagged_risk_score"])
         c4.metric("Plan Provider", plan["provider"])
 
+        st.write("")
         if assessment["flagged_tasks"]:
             st.dataframe(assessment["flagged_tasks"], use_container_width=True)
         else:
             st.success("No high- or medium-risk tasks flagged under current thresholds.")
 
     with st.container(border=True):
-        st.subheader("3. Proposed Recovery Actions (Human Approval Required)")
+        st.markdown("### 3. Proposed Recovery Actions (Human Approval Required)")
         st.caption(plan.get("summary", ""))
 
         approvals: Dict[str, str] = run_data.setdefault("approvals", {})
         for idx, item in enumerate(plan.get("recommended_actions", [])):
             key = f"action_{idx}"
             decision = approvals.get(key, "PENDING")
-            with st.container(border=True):
-                col_a, col_b, col_c = st.columns([6, 1.5, 1.5])
-                with col_a:
-                    approval_tag = "⚠️ Human Approval Required" if item.get("requires_human_approval", True) else "Advisory"
-                    st.write(f"**{idx + 1}.** {item['action']}")
-                    st.caption(f"Source: `{item.get('source', 'unknown')}` • {approval_tag}")
-                with col_b:
-                    if st.button("Approve", key=f"approve_{idx}", use_container_width=True):
-                        approvals[key] = "APPROVED"
-                        decision = "APPROVED"
-                with col_c:
-                    if st.button("Reject", key=f"reject_{idx}", use_container_width=True):
-                        approvals[key] = "REJECTED"
-                        decision = "REJECTED"
+            approval_tag = "Human Approval Required" if item.get("requires_human_approval", True) else "Advisory"
+
+            st.markdown(
+                f"""
+                <div class="sentinel-row-card">
+                    <div style="font-weight: 700; color: #F8FAFC; font-size: 0.98rem;">
+                        {idx + 1}. {item['action']}
+                    </div>
+                    <div style="color: #FDBA74; font-size: 0.82rem; margin-top: 0.25rem;">
+                        Source: <code>{item.get('source', 'unknown')}</code> • {approval_tag}
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+            col_b, col_c, col_d = st.columns([1.6, 1.6, 6.8])
+            with col_b:
+                if st.button("Approve", key=f"approve_{idx}", use_container_width=True):
+                    approvals[key] = "APPROVED"
+                    decision = "APPROVED"
+            with col_c:
+                if st.button("Reject", key=f"reject_{idx}", use_container_width=True):
+                    approvals[key] = "REJECTED"
+                    decision = "REJECTED"
+            with col_d:
                 render_badge(decision, decision.lower())
 
     with st.container(border=True):
-        st.subheader("4. Persist Run & Approvals to IBM Cloudant")
+        st.markdown("### 4. Persist Run & Approvals to IBM Cloudant")
         if st.button("Save Run to Cloudant", type="secondary"):
             try:
                 store = get_store()
