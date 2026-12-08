@@ -30,9 +30,6 @@ st.markdown(
         backdrop-filter: blur(8px);
         border-bottom: 1px solid rgba(255, 130, 30, 0.14);
       }
-      [data-testid="stHeader"] * {
-        color: #E2E8F0 !important;
-      }
 
       /* Obsidian & Amber Command-Center Canvas */
       .stApp {
@@ -49,15 +46,20 @@ st.markdown(
         max-width: 1280px;
       }
 
-      h1, h2, h3, h4, p, span, label, .stMarkdown, .stCaption, [data-testid="stCaptionContainer"] {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      /* Scoped Typography (keeps Material icon fonts on spans intact) */
+      .sentinel-banner,
+      .sentinel-row-card,
+      .stMarkdown p,
+      .stMarkdown li,
+      h1, h2, h3, h4, label, .stCaption {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
       h1, h2, h3, h4 {
         font-weight: 700 !important;
         letter-spacing: -0.015em !important;
         color: #F8FAFC !important;
       }
-      label, .stCaption, [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {
+      label, .stCaption, [data-testid="stCaptionContainer"] {
         color: #CBD5E1 !important;
       }
 
@@ -232,9 +234,6 @@ st.markdown(
       [data-testid="stSidebar"] {
         background: linear-gradient(180deg, #070A10 0%, #0D1119 100%) !important;
         border-right: 1px solid rgba(255, 130, 30, 0.22);
-      }
-      [data-testid="stSidebar"] * {
-        color: #E2E8F0;
       }
     </style>
     """,
