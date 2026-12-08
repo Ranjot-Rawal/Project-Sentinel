@@ -17,7 +17,6 @@ load_dotenv()
 
 st.set_page_config(
     page_title="PROJECT SENTINEL — Risk & Recovery Control Plane",
-    page_icon="🛡️",
     layout="wide",
 )
 
@@ -317,7 +316,7 @@ def main() -> None:
     st.markdown(
         """
         <div class="sentinel-banner">
-            <h1 class="sentinel-banner-title">🛡️ PROJECT SENTINEL</h1>
+            <h1 class="sentinel-banner-title">PROJECT SENTINEL</h1>
             <p class="sentinel-banner-sub">Risk &amp; Recovery Control Plane • Deterministic Guardrails • IBM watsonx.ai &amp; Cloudant</p>
         </div>
         """,
