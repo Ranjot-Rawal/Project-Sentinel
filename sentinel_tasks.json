@@ -1,0 +1,58 @@
+[
+  {
+    "id": "TSK-101",
+    "title": "Cloudant Audit Schema Validation",
+    "owner": "Backend Team",
+    "days_overdue": 4,
+    "progress": 65,
+    "blocked": true
+  },
+  {
+    "id": "TSK-102",
+    "title": "watsonx.ai Prompt Guardrail Tuning",
+    "owner": "AI Platform",
+    "days_overdue": 2,
+    "progress": 80,
+    "blocked": false
+  },
+  {
+    "id": "TSK-103",
+    "title": "Streamlit Approval Queue UI",
+    "owner": "Frontend Team",
+    "days_overdue": 0,
+    "progress": 90,
+    "blocked": false
+  },
+  {
+    "id": "TSK-104",
+    "title": "Payload Size & Task Cap Tests",
+    "owner": "QA Team",
+    "days_overdue": 6,
+    "progress": 30,
+    "blocked": true
+  },
+  {
+    "id": "TSK-105",
+    "title": "IAM Credential Rotation Runbook",
+    "owner": "Security Ops",
+    "days_overdue": 1,
+    "progress": 50,
+    "blocked": false
+  },
+  {
+    "id": "TSK-106",
+    "title": "Deterministic Risk Threshold Review",
+    "owner": "Risk Governance",
+    "days_overdue": 0,
+    "progress": 100,
+    "blocked": false
+  },
+  {
+    "id": "TSK-107",
+    "title": "Snapshot Export Verification",
+    "owner": "Data Engineering",
+    "days_overdue": 3,
+    "progress": 40,
+    "blocked": true
+  }
+]
